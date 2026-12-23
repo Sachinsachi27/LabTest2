@@ -1,3 +1,3 @@
 x=100
-y=10
+y=20
 print("Sum is ",x+y)
