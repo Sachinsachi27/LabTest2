@@ -1,18 +1,14 @@
 pipeline {
     agent any
-
     stages {
-        stage('Checkout Source Code') {
+        stage('Checkou') {
             steps {
-                echo 'Pulling code from Git repository...'
                 checkout scm
             }
         }
-
         stage('Build & Execute Script') {
             steps {
-                echo 'Running first.py...'
-                bat 'C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe first.py'
+                bat 'C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe app.py'
             }
         }
 
