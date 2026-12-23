@@ -7,11 +7,12 @@ pipeline {
             }
         }
         
-        stage('Check') {
+        tage('Check') {
             steps {
-                bat 'code checked"'
+                bat 'echo "script executed"'
             }
         }
+    }
 
         stage('Build') {
             steps {
@@ -21,10 +22,10 @@ pipeline {
     } 
     post {
         success {
-            echo 'SUCCESS: CI Pipeline completed successfully!'
+            echo 'SUCCESS'
         }
         failure {
-            echo 'FAILURE: Pipeline failed. Check build logs.'
+            echo 'FAIL'
         }
     }
 }
