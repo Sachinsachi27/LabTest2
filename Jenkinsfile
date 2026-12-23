@@ -9,16 +9,21 @@ pipeline {
         
         stage('Check') {
             steps {
-                bat 'echo "Python script executed successfully!"'
+                bat 'code checked"'
             }
         }
-    }
+    stage('test') {
+            steps {
+                bat 'java Main'
+            }
+        }
 
         stage('Build') {
             steps {
-                bat 'C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe app.py'
+                bat 'C:\Program Files (x86)\Common Files\Oracle\Java\java8path\java.exe Main.java'
             }
         }
+
 
         
     post {
