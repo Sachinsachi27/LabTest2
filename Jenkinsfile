@@ -7,7 +7,7 @@ pipeline {
             }
         }
         
-        tage('Check') {
+        stage('Check') {
             steps {
                 bat 'echo "script executed"'
             }
