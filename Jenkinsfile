@@ -15,7 +15,7 @@ pipeline {
 
         stage('Build') {
             steps {
-               bat 'javac Main.java'
+               bat 'C:\Users\STUDENT\AppData\Local\Programs\Python\Python313\python.exe Main.py'
             }
         }
 
