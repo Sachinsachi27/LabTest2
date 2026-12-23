@@ -12,14 +12,11 @@ pipeline {
                 bat 'echo "script executed"'
             }
         }
-    }
-
         stage('Build') {
             steps {
                bat 'C:\\Users\\STUDENT\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe Main.py'
             }
         }
-    } 
     post {
         success {
             echo 'SUCCESS'
@@ -28,4 +25,5 @@ pipeline {
             echo 'FAIL'
         }
     }
+}
 }
