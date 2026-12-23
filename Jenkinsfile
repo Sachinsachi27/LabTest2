@@ -1,38 +1,35 @@
-pipeline{
-  agents any
-  {
-  stages{
-    stage("1.Checkout"){
-      steps{
-        checkout scm
-      }
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout Source Code') {
+            steps {
+                echo 'Pulling code from Git repository...'
+                checkout scm
+            }
+        }
+
+        stage('Build & Execute Script') {
+            steps {
+                echo 'Running first.py...'
+                bat 'C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe first.py'
+            }
+        }
+
+        stage('Code Stability Check') {
+            steps {
+                echo 'Verifying pipeline execution...'
+                bat 'echo "Python script executed successfully!"'
+            }
+        }
     }
-    stage("2.Check"){
-      steps{
-        echo "Run checks "
-        bat "javac Main.java"
-      }
+
+    post {
+        success {
+            echo 'SUCCESS: CI Pipeline completed successfully!'
+        }
+        failure {
+            echo 'FAILURE: Pipeline failed. Check build logs.'
+        }
     }
-    stage("3.Test the app"){
-    steps{
-      echo "Testing the Main"
-      bat "java Main"
-    }
-    }
-    stage("Run the app " ){
-      steps{
-        echo "Running the app"
-        bat 'java "C:\Program Files (x86)\Common Files\Oracle\Java\java8path\java.exe"'
-      }
-    }
-  }
-    post{
-      successful{
-        echo "The exp was succesful"
-      }
-      failure{
-        echo "Something is wrong"
-      }
-    }
-  }
 }
