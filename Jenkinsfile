@@ -6,15 +6,14 @@ pipeline {
                 checkout scm
             }
         }
-        stage('Build & Execute Script') {
+        stage('Build & Execute') {
             steps {
                 bat 'C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe app.py'
             }
         }
 
-        stage('Code Stability Check') {
+        stage('Check') {
             steps {
-                echo 'Verifying pipeline execution...'
                 bat 'echo "Python script executed successfully!"'
             }
         }
