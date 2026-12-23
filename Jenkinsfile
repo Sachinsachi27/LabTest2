@@ -18,10 +18,8 @@ pipeline {
                bat 'C:\\Users\\STUDENT\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe Main.py'
             }
         }
-
-
         
-    post {
+    POST {
         success {
             echo 'SUCCESS: CI Pipeline completed successfully!'
         }
