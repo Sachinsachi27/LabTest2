@@ -15,7 +15,7 @@ pipeline {
 
         stage('Build') {
             steps {
-                bat 'C:\Program Files (x86)\Common Files\Oracle\Java\java8path\java.exe Main.java'
+                C:\Program Files\Common Files\Oracle\Java\javapath\java.exe Main.java'
             }
         }
 
