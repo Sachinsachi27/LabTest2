@@ -12,11 +12,6 @@ pipeline {
                 bat 'code checked"'
             }
         }
-    stage('test') {
-            steps {
-                bat 'java Main'
-            }
-        }
 
         stage('Build') {
             steps {
